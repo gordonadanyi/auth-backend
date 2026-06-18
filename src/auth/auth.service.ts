@@ -14,7 +14,7 @@ import { v4 as uuidv4 } from 'uuid';
 export class AuthService {
   constructor(
   @InjectModel(User.name) private UserModel: Model<User>,
-  @InjectModel(RefreshToken.name) private RefreshTokenModel: Model<User>,
+  @InjectModel(RefreshToken.name) private RefreshTokenModel: Model<RefreshToken>,
   private jwtService: JwtService
 ) {}
 
@@ -24,7 +24,7 @@ async signup(signupData: CreateAuthDto) {
     const emailInUse = await this.UserModel.findOne({email});
     if(emailInUse) {
       throw new BadRequestException('Email is already in use');
-    }
+    } 
    //hash password
     const hashedPassword = await bcrypt.hash(password, 10);
    //create user and save to mongodb
@@ -50,18 +50,43 @@ async login( credentials: LoginDto){
 
   //generate JWT 
   
-  return this.generateUserToken(user._id);
+  const tokens =  await this.generateUserToken(user._id);
+  return {
+    ...tokens,
+    userId: user._id
+  }
   
+}
+
+async refreshTokens(refreshToken: string){
+  const token = await this.RefreshTokenModel.findOneAndDelete({
+    token: refreshToken,
+    expiryDate: { $gte: new Date() },
+  });
+
+  if(!token){
+    throw new UnauthorizedException('refresh token is invalid');
+  }
+
+  return this.generateUserToken(token.userId);
 }
 
 async generateUserToken(userId){
   const accessToken = this.jwtService.sign({userId}, {expiresIn: '1h'});
   const refreshToken = uuidv4();
+  await this.storeRefreshToken(refreshToken, userId);
   return {
     accessToken,
     refreshToken
   };
 }
   
+async storeRefreshToken(token: string, userId){
+  //calculate expiry date 3 days from now
+  const expiryDate = new Date();
+  expiryDate.setDate(expiryDate.getDate()+ 3);
+
+  await this.RefreshTokenModel.create({ token, userId, expiryDate })
+}
 
 }

@@ -86,15 +86,35 @@ let AuthService = class AuthService {
         if (!passwordMatch) {
             throw new common_1.UnauthorizedException("Wrong credentials");
         }
-        return this.generateUserToken(user._id);
+        const tokens = await this.generateUserToken(user._id);
+        return {
+            ...tokens,
+            userId: user._id
+        };
+    }
+    async refreshTokens(refreshToken) {
+        const token = await this.RefreshTokenModel.findOneAndDelete({
+            token: refreshToken,
+            expiryDate: { $gte: new Date() },
+        });
+        if (!token) {
+            throw new common_1.UnauthorizedException('refresh token is invalid');
+        }
+        return this.generateUserToken(token.userId);
     }
     async generateUserToken(userId) {
         const accessToken = this.jwtService.sign({ userId }, { expiresIn: '1h' });
         const refreshToken = (0, uuid_1.v4)();
+        await this.storeRefreshToken(refreshToken, userId);
         return {
             accessToken,
             refreshToken
         };
+    }
+    async storeRefreshToken(token, userId) {
+        const expiryDate = new Date();
+        expiryDate.setDate(expiryDate.getDate() + 3);
+        await this.RefreshTokenModel.create({ token, userId, expiryDate });
     }
 };
 exports.AuthService = AuthService;

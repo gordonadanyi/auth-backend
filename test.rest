@@ -6,3 +6,11 @@ Content-Type: application/json
     "email": "gordonadanyi@gmail.com",
     "password": "password123"
 }
+
+###
+POST http://localhost:3000/auth/refreshtoken
+Content-Type: application/json
+
+{
+    "token": "af810f96-a451-433b-9445-bf07b5c8aa78"
+}
