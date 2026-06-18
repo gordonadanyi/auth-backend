@@ -3,7 +3,7 @@ POST http://localhost:3000/auth/login
 Content-Type: application/json
 
 {
-    "email": "gordonadanyi@gmail.com",
+    "email": "jighjigh@gmail.com",
     "password": "password123"
 }
 
@@ -14,3 +14,7 @@ Content-Type: application/json
 {
     "token": "af810f96-a451-433b-9445-bf07b5c8aa78"
 }
+
+###
+GET http://localhost:3000 
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VySWQiOiI2YTMzMzU0OTc3MWViMzEyN2FhYjFkMjQiLCJpYXQiOjE3ODE4MjYyMTUsImV4cCI6MTc4MTgyOTgxNX0.E0GN42XluhU5LDv21M5ZYWDGIhUF_xCGtowfQZc38s0
