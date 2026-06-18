@@ -1,0 +1,1 @@
+{"version":3,"file":"config.js","sourceRoot":"","sources":["../../src/config/config.ts"],"names":[],"mappings":";;AAAA,kBAAe,GAAE,EAAE,CAAA,CAAC;IAChB,GAAG,EAAE;QACD,MAAM,EAAE,OAAO,CAAC,GAAG,CAAC,UAAU;KACjC;IACD,QAAQ,EAAC;QACL,gBAAgB,EAAE,OAAO,CAAC,GAAG,CAAC,SAAS;KAC1C;CACJ,CAAC,CAAC"}
