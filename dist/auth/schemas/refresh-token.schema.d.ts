@@ -14,7 +14,7 @@ export declare const RefreshTokenSchema: mongoose.Schema<RefreshToken, mongoose.
 }, "id"> & {
     id: string;
 }, {
-    _id?: mongoose.SchemaDefinitionProperty<mongoose.Types.ObjectId, RefreshToken, mongoose.Document<unknown, {}, RefreshToken, {
+    token?: mongoose.SchemaDefinitionProperty<string, RefreshToken, mongoose.Document<unknown, {}, RefreshToken, {
         id: string;
     }, mongoose.DefaultSchemaOptions> & Omit<RefreshToken & Required<{
         _id: mongoose.Types.ObjectId;
@@ -23,7 +23,7 @@ export declare const RefreshTokenSchema: mongoose.Schema<RefreshToken, mongoose.
     }, "id"> & {
         id: string;
     }> | undefined;
-    token?: mongoose.SchemaDefinitionProperty<string, RefreshToken, mongoose.Document<unknown, {}, RefreshToken, {
+    _id?: mongoose.SchemaDefinitionProperty<mongoose.Types.ObjectId, RefreshToken, mongoose.Document<unknown, {}, RefreshToken, {
         id: string;
     }, mongoose.DefaultSchemaOptions> & Omit<RefreshToken & Required<{
         _id: mongoose.Types.ObjectId;

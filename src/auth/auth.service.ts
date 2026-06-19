@@ -59,7 +59,7 @@ async login( credentials: LoginDto){
 }
 
 async refreshTokens(refreshToken: string){
-  const token = await this.RefreshTokenModel.findOneAndDelete({
+  const token = await this.RefreshTokenModel.findOne({
     token: refreshToken,
     expiryDate: { $gte: new Date() },
   });
@@ -86,7 +86,9 @@ async storeRefreshToken(token: string, userId){
   const expiryDate = new Date();
   expiryDate.setDate(expiryDate.getDate()+ 3);
 
-  await this.RefreshTokenModel.create({ token, userId, expiryDate })
+  await this.RefreshTokenModel.updateOne({ token, userId}, {$set: {expiryDate}},
+  {
+    upsert: true,
+  },);
 }
-
 }

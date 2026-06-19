@@ -93,7 +93,7 @@ let AuthService = class AuthService {
         };
     }
     async refreshTokens(refreshToken) {
-        const token = await this.RefreshTokenModel.findOneAndDelete({
+        const token = await this.RefreshTokenModel.findOne({
             token: refreshToken,
             expiryDate: { $gte: new Date() },
         });
@@ -114,7 +114,9 @@ let AuthService = class AuthService {
     async storeRefreshToken(token, userId) {
         const expiryDate = new Date();
         expiryDate.setDate(expiryDate.getDate() + 3);
-        await this.RefreshTokenModel.create({ token, userId, expiryDate });
+        await this.RefreshTokenModel.updateOne({ token, userId }, { $set: { expiryDate } }, {
+            upsert: true,
+        });
     }
 };
 exports.AuthService = AuthService;
