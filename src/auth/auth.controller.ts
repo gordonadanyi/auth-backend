@@ -3,9 +3,10 @@ import { AuthService } from './auth.service';
 import { CreateAuthDto } from './dto/create-auth.dto';
 import { LoginDto } from './dto/login.dto';
 import { RefreshTokenDto } from './dto/refresh-token.dto';
+import { ApiOperation, ApiTags } from '@nestjs/swagger';
 
-
-@Controller('auth')
+@ApiTags('Authentication')
+@Controller('authentication')
 export class AuthController {
   constructor(private readonly authService: AuthService) {}
 
@@ -19,6 +20,7 @@ export class AuthController {
   }
 
   //LOGIN
+@ApiOperation({ summary: 'Used to login user'})
 @Post('login')
 async login(
   @Body()

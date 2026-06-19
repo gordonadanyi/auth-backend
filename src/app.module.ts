@@ -24,9 +24,9 @@ import { ConfigService } from '@nestjs/config';
     }),
 
     MongooseModule.forRootAsync({
-      inject: [ConfigService],
+    inject: [ConfigService],
     useFactory: async (configService:ConfigService) => ({
-      uri: configService.get<string>('MONGO_URI'),
+    uri: configService.get<string>('MONGO_URI'),
     }),
   }),
     AuthModule,
